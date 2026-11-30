@@ -1,0 +1,7 @@
+# ESP32 Weather Example
+1. Spent lots of time of troubleshooting the wifi connection of ESP32. It turns out to be I only add my laptop as the IoT device, and forgot to put ESP32 as well.
+
+## Ideation for Ambient Display
+1. 剛開始想要做 magical, natural 的東西。第一個想法是做能夠散落一地，又能自動重組的樹。或許跟樹林砍伐等等有關。
+2. 想過的API: 犯罪率(城市的不安定感)、地震、洋流、日照強度
+3. 看到pinterest上影子時鐘，想到做一個中軸能夠偏離中心，但仍然保持時鐘的功能性
