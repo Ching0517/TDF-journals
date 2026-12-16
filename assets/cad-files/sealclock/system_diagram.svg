@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5F5E5A"/>
+    </marker>
+  </defs>
+  <rect width="1240" height="700" fill="#FFFFFF"/>
+  <text x="30" y="40" font-size="24" font-weight="bold" fill="#2C2C2A">Seal Shadow Clock: system diagram</text>
+  <text x="30" y="64" font-size="14" fill="#5F5E5A">What talks to what. Left: where the information comes from. Middle: what the ESP32 computes. Right: the three outputs and what the viewer reads.</text>
+
+  <!-- column headers -->
+  <text x="40" y="104" font-size="15" font-weight="bold" fill="#534AB7">INPUTS</text>
+  <text x="340" y="104" font-size="15" font-weight="bold" fill="#534AB7">ESP32 FEATHER V2</text>
+  <text x="820" y="104" font-size="15" font-weight="bold" fill="#534AB7">OUTPUTS</text>
+
+  <!-- inputs -->
+  <g font-size="13" fill="#2C2C2A">
+    <rect x="30" y="120" width="250" height="118" rx="10" fill="#EEEDFE" stroke="#7F77DD"/>
+    <text x="45" y="144" font-weight="bold">NOAA OSMC ERDDAP (web API)</text>
+    <text x="45" y="164">dataset OSMC_30day (CSV, HTTPS)</text>
+    <text x="45" y="182">seal tag WMO 9902368</text>
+    <text x="45" y="200">(AniBOS / SMRU, Outer Hebrides)</text>
+    <text x="45" y="218">time, lat, lon · 1–4 fixes a day</text>
+
+    <rect x="30" y="256" width="250" height="70" rx="10" fill="#EEEDFE" stroke="#7F77DD"/>
+    <text x="45" y="280" font-weight="bold">NTP time server</text>
+    <text x="45" y="300">pool.ntp.org, Pacific time zone</text>
+
+    <rect x="30" y="344" width="250" height="88" rx="10" fill="#F1EFE8" stroke="#888780"/>
+    <text x="45" y="368" font-weight="bold">Backup in flash</text>
+    <text x="45" y="388">20 real fixes, Nov 20–28</text>
+    <text x="45" y="406">used when OSMC or Wi-Fi fails</text>
+
+    <rect x="30" y="450" width="250" height="88" rx="10" fill="#F1EFE8" stroke="#888780"/>
+    <text x="45" y="474" font-weight="bold">Serial Monitor (testing)</text>
+    <text x="45" y="494">time / position / play / clock /</text>
+    <text x="45" y="512">calibration commands</text>
+  </g>
+
+  <!-- ESP32 box -->
+  <rect x="320" y="120" width="440" height="520" rx="14" fill="#FAFAF7" stroke="#2C2C2A" stroke-width="1.5"/>
+  <g font-size="13" fill="#2C2C2A">
+    <rect x="340" y="138" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="160" font-weight="bold">1. Fetch every 3 h (Wi-Fi: Berkeley-IoT)</text>
+    <text x="355" y="180">keep the last 30 days of fixes; report LIVE or BACKUP</text>
+
+    <rect x="340" y="206" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="228" font-weight="bold">2. Pick the moment to play</text>
+    <text x="355" y="248">now − 25 days (data is complete); else replay a day we have</text>
+
+    <rect x="340" y="274" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="296" font-weight="bold">3. Interpolate between fixes</text>
+    <text x="355" y="316">position at the seal's UTC midnight and at "now"</text>
+
+    <rect x="340" y="342" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="364" font-weight="bold">4. Distance d and bearing since midnight</text>
+    <text x="355" y="384">north = 12 o'clock on the face</text>
+
+    <rect x="340" y="410" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="432" font-weight="bold">5. Log scale → magnet polar position</text>
+    <text x="355" y="452">r = 50 mm · ln(1 + d/2 km) / ln(31),  θ = bearing</text>
+
+    <rect x="340" y="478" width="400" height="56" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="500" font-weight="bold">6. Motor targets (move together, slowly)</text>
+    <text x="355" y="520">plate angle θ (±180°) · servo angle for r</text>
+
+    <rect x="340" y="546" width="400" height="76" rx="8" fill="#FFFFFF" stroke="#B4B2A9"/>
+    <text x="355" y="568" font-weight="bold">7. Shadow LED</text>
+    <text x="355" y="588">line from the hour mark through the pin, extended</text>
+    <text x="355" y="606">to the LED ring → light that one of 36 LEDs</text>
+  </g>
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <line x1="540" y1="194" x2="540" y2="205"/>
+    <line x1="540" y1="262" x2="540" y2="273"/>
+    <line x1="540" y1="330" x2="540" y2="341"/>
+    <line x1="540" y1="398" x2="540" y2="409"/>
+    <line x1="540" y1="466" x2="540" y2="477"/>
+    <line x1="540" y1="534" x2="540" y2="545"/>
+  </g>
+  <!-- input arrows -->
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <path d="M280 178 L338 166"/>
+    <path d="M280 291 L300 291 L300 600 L338 590"/>
+    <path d="M280 388 L310 388 L310 236 L338 236"/>
+    <path d="M280 494 L318 494 L318 312 L338 304"/>
+  </g>
+
+  <!-- outputs -->
+  <g font-size="13" fill="#2C2C2A">
+    <rect x="800" y="150" width="410" height="110" rx="10" fill="#FBEAE3" stroke="#D85A30"/>
+    <text x="815" y="174" font-weight="bold">Angle θ: 28BYJ-48 stepper (GPIO 27/33/15/32)</text>
+    <text x="815" y="194">ULN2003 → 16T pinion → 100T internal ring gear</text>
+    <text x="815" y="212">→ rotating plate (6.25 : 1), limited to ±180°</text>
+    <text x="815" y="230">so the servo cable never wraps</text>
+    <text x="815" y="248" fill="#5F5E5A">no homing sensor yet: zero by hand ("z")</text>
+
+    <rect x="800" y="290" width="410" height="110" rx="10" fill="#FBEAE3" stroke="#D85A30"/>
+    <text x="815" y="314" font-weight="bold">Distance r: servo on the plate (GPIO 13)</text>
+    <text x="815" y="334">40T gear → printed rack in a printed track</text>
+    <text x="815" y="352">→ magnet on the rack's ridge, 0–78 mm</text>
+    <text x="815" y="370">→ pulls the pin across the face</text>
+    <text x="815" y="388" fill="#5F5E5A">calibrated: servo 20 = centre, 180 = 78 mm</text>
+
+    <rect x="800" y="430" width="410" height="92" rx="10" fill="#FBEAE3" stroke="#D85A30"/>
+    <text x="815" y="454" font-weight="bold">Light: 36 × WS2812 ring (GPIO 14)</text>
+    <text x="815" y="474">25 mm above the face, tilted 15° to the centre</text>
+    <text x="815" y="492">330 Ω data resistor, 1000 µF across 5 V</text>
+    <text x="815" y="510" fill="#5F5E5A">one LED on → the pin's shadow is the hour hand</text>
+
+    <rect x="800" y="552" width="410" height="88" rx="10" fill="#E1F5EE" stroke="#1D9E75"/>
+    <text x="815" y="576" font-weight="bold">What a viewer reads</text>
+    <text x="815" y="596">shadow tip → the hour (still a working clock)</text>
+    <text x="815" y="614">pin off-centre → how far and which way the seal</text>
+    <text x="815" y="632">has swum since its midnight</text>
+  </g>
+  <g stroke="#5F5E5A" stroke-width="1.3" fill="none" marker-end="url(#a)">
+    <path d="M740 506 L770 506 L770 205 L798 205"/>
+    <path d="M740 512 L780 512 L780 345 L798 345"/>
+    <path d="M740 584 L770 584 L770 476 L798 476"/>
+    <path d="M1005 522 L1005 550"/>
+  </g>
+  <text x="30" y="684" font-size="12" fill="#888780">Pins and numbers are taken from seal_clock.ino. Power wiring is not shown.</text>
+</svg>
